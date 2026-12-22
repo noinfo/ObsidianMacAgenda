@@ -65,4 +65,3 @@ const lists=[{name:'Inbox',color:'#ff0000',items:[
 const r=remindersForDay(lists,today,{showOverdueToday:true,showUndatedToday:false,showCompleted:true});
 console.log(r.map(x=>x.title+':'+x.kind+':'+x.hasTime));
 assert.deepEqual(r.map(x=>x.id),[2,5,1,3]);
-console.log('all tests passed');

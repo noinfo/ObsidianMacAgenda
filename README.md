@@ -39,6 +39,13 @@ Run the command **"Run Calendar & Reminders diagnostics"**. It writes a note `Ma
 
 An **AppleScript** data source exists as a fallback (settings), but it is very slow with larger calendars.
 
+## Privacy
+
+The plugin makes no network requests and sends nothing anywhere.
+
+- The events and reminders it loads — titles, locations and notes — are cached in Obsidian's local storage (one entry per vault name, under the key `mac-agenda-cache-<vault>`) so a refresh doesn't have to refetch everything; clearing Obsidian's data removes the cache.
+- While fetching, the helper app exchanges two small JSON files in `~/Library/Application Support/Mac Agenda/`: the request is overwritten on every fetch, and the reply is deleted as soon as the plugin reads it (a reply left behind by a timed-out request is cleared on the next fetch).
+
 ## Coming from Parchsidian
 
 Settings from the old `parchsidian` plugin are imported automatically the first time. Afterwards you can delete:

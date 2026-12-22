@@ -54,7 +54,6 @@ function ensureAccess(store, type) {
     }
     spin(function () { return done; }, 170);
     st = status(type);
-    try { store.reset; } catch (e) {}
   }
   return st;
 }
